@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Témoignages{% endblock %}
+
+{% block body %}
+<!-- Début Section Témoignages -->
+<div class="container-fluid testimonial py-5 bg-white">
+    <div class="container py-5">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 900px;">
+            <h4 class="text-primary">Témoignages</h4>
+            <h1 class="display-5 mb-4">Ce que nos clients disent de nous</h1>
+            <p class="mb-0">
+                Nous sommes fiers du service que nous offrons à nos clients. Découvrez ce qu'ils pensent de leur expérience avec notre entreprise et comment nous avons pu répondre à leurs besoins.
+            </p>
+        </div>
+        
+        <div class="testimonial-carousel owl-carousel wow zoomInDown" data-wow-delay="0.2s">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-item" data-dot="<img class='img-fluid' src='{{ asset('img/testimonial-img-' ~ loop.index ~ '.jpg') }}' alt='Photo de {{ testimonial.name }}'>">
+                <div class="testimonial-inner text-center p-5">
+                    <div class="d-flex align-items-center justify-content-center mb-4">
+                        <div class="testimonial-inner-img border border-primary border-3 me-4" style="width: 100px; height: 100px; border-radius: 50%;">
+                            <img src="{{ asset('img/testimonial-img-' ~ loop.index ~ '.jpg') }}" class="img-fluid rounded-circle" alt="Photo de {{ testimonial.name }}">
+                        </div>
+                        <div>
+                            <h5 class="mb-2">{{ testimonial.name }}</h5>
+                            <p class="mb-0">{{ testimonial.location }}</p>
+                        </div>
+                    </div>
+                    <p class="fs-7">{{ testimonial.content }}</p>
+                    <div class="text-center">
+                        <div class="d-flex justify-content-center">
+                            {% for i in 1..5 %}
+                                <i class="fas fa-star text-primary"></i>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <p>Aucun témoignage pour le moment</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- Fin Section Témoignages -->
+{% endblock %}

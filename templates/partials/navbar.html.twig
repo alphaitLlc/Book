@@ -1,0 +1,98 @@
+{# Variables pour les liens de navigation #}
+{% set nav_links = [
+    {'path': 'app_main', 'label': 'Accueil', 'active': true},
+    {'path': 'app_about', 'label': 'À propos'},
+    {'path': 'app_contact', 'label': 'Contact'},
+      {'path': 'product_index', 'label': 'Products'},
+    {'path': 'app_services', 'label': 'Services'},
+    {
+        'path': '#', 
+        'label': 'Pages', 
+        'dropdown': true,
+        'items': [
+             {'path': 'admin', 'label': 'ADMIN'},
+            {'path': 'app_features', 'label': 'Fonctionnalités'},
+            {'path': 'app_contact', 'label': 'Contact'},
+            {'path': 'app_pricing', 'label': 'Tarifs'},
+            {'path': 'app_blog', 'label': 'Blog'},
+            {'path': 'app_testimonial', 'label': 'Témoignages'},
+            {'path': 'app_not_found', 'label': 'Page 404'}
+        ]
+    },
+    {'path': 'app_contact', 'label': 'Contact'}
+] %}
+
+<!-- Navbar & Hero Start -->
+<div class="container-fluid header position-relative overflow-hidden p-0">
+    <nav class="navbar navbar-expand-lg fixed-top navbar-light px-4 px-lg-5 py-3 py-lg-0">
+        {# Logo / Marque #}
+        <a href="{{ path('app_main') }}" class="navbar-brand p-0">
+            <h1 class="display-6 text-primary m-0">
+                <i class="fas fa-envelope me-3"></i>{{ app_name|default('Bledbooks') }}
+            </h1>
+            {# <img src="{{ asset('img/logo.png') }}" alt="{{ app_name|default('Logo') }}"> #}
+        </a>
+        
+        {# Bouton mobile #}
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" 
+                aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="fa fa-bars"></span>
+        </button>
+        
+        {# Menu principal #}
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto py-0">
+                {% for item in nav_links %}
+                    {% if item.dropdown is defined and item.dropdown %}
+                        {# Menu déroulant #}
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle {{ app.request.get('_route') in item.items|map(i => i.path) ? 'active' : '' }}" 
+                               data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                                {{ item.label }}
+                            </a>
+                            <div class="dropdown-menu m-0">
+                                {% for subitem in item.items %}
+                                    <a href="{{ path(subitem.path) }}" 
+                                       class="dropdown-item {{ app.request.get('_route') == subitem.path ? 'active' : '' }}">
+                                        {{ subitem.label }}
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% else %}
+                        {# Lien simple #}
+                        <a href="{{ path(item.path) }}" 
+                           class="nav-item nav-link {{ app.request.get('_route') == item.path or (item.active is defined and item.active) ? 'active' : '' }}">
+                            {{ item.label }}
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            
+            {# Boutons de connexion/inscription #}
+            <div class="d-flex ms-lg-3">
+    {% if app.user %}
+        <a href="{{ path('app_logout') }}" class="btn btn-light border border-primary rounded-pill text-primary py-2 px-4 me-2">
+            <i class="fas fa-sign-out-alt me-2"></i>{{ 'Déconnexion'|trans }}
+        </a>
+        <p>{{ ('' ~ app.user.roles[0])|trans }}</p>
+    {% else %}
+        <a href="{{ path('app_login') }}" class="btn btn-light border border-primary rounded-pill text-primary py-2 px-4 me-2">
+            {{ 'Connexion'|trans }}
+        </a>
+        <a href="{{ path('app_register') }}" class="btn btn-primary rounded-pill text-white py-2 px-4">
+            {{ 'Inscription'|trans }}
+        </a>
+    {% endif %}
+</div>
+        </div>
+    </nav>
+
+    {% block hero %}
+        {# Le bloc hero peut être surchargé dans les templates enfants #}
+        {% if app.request.get('_route') == 'app_main' %}
+            {{ include('partials/hero.html.twig') }}
+        {% endif %}
+    {% endblock %}
+</div>
+<!-- Navbar & Hero End -->

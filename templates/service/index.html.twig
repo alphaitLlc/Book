@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos Services - {{ parent() }}{% endblock %}
+
+{% block body %}
+    {# Section Hero #}
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Nos Services</h1>
+                    <nav aria-label="fil d'Ariane">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="{{ path('app_main') }}">Accueil</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Services</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Section Services #}
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title bg-white text-center text-primary px-3">Services</h6>
+                <h1 class="mb-5">Découvrez Nos Services</h1>
+            </div>
+            <div class="row g-4">
+                <!-- Service 1 -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="service-item bg-light rounded h-100 p-4">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-circle mb-4" style="width: 60px; height: 60px;">
+                            <i class="fa fa-book-reader fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="mb-3">Cours de Langues</h4>
+                        <p class="mb-4">Programmes complets d'apprentissage pour tous les niveaux, du débutant à l'avancé.</p>
+                        <a class="btn btn-square btn-outline-primary rounded-circle" href="{{ path('app_services') }}">
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="service-item bg-light rounded h-100 p-4">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-circle mb-4" style="width: 60px; height: 60px;">
+                            <i class="fa fa-chalkboard-teacher fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="mb-3">Tuteurs Experts</h4>
+                        <p class="mb-4">Apprenez avec des locuteurs natifs certifiés et expérimentés.</p>
+                        <a class="btn btn-square btn-outline-primary rounded-circle" href="{{ path('app_services') }}">
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="service-item bg-light rounded h-100 p-4">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-circle mb-4" style="width: 60px; height: 60px;">
+                            <i class="fa fa-laptop-code fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="mb-3">Apprentissage en Ligne</h4>
+                        <p class="mb-4">Cours en ligne flexibles accessibles à tout moment, où que vous soyez.</p>
+                        <a class="btn btn-square btn-outline-primary rounded-circle" href="{{ path('app_services') }}">
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Appel à l'action #}
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="bg-light rounded">
+                <div class="row g-0">
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                        <div class="h-100 d-flex flex-column justify-content-center p-5">
+                            <h1 class="mb-4">Devenez Membre</h1>
+                            <p class="mb-4">Rejoignez notre communauté d'apprenants et commencez votre voyage dès aujourd'hui.</p>
+                            <div class="d-flex pt-2">
+                                <a class="btn btn-primary py-2 px-4" href="{{ path('app_register') }}">
+                                    S'inscrire <i class="fa fa-arrow-right ms-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s" style="min-height: 400px;">
+                        <div class="position-relative h-100">
+                            <img class="position-absolute w-100 h-100 rounded" 
+                                 src="{{ asset('img/call-to-action.jpg') }}" 
+                                 alt="Rejoignez notre communauté"
+                                 style="object-fit: cover;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

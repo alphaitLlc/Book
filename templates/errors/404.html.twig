@@ -1,0 +1,38 @@
+{# templates/errors/404.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Page non trouvée - Erreur 404{% endblock %}
+
+{% block body %}
+<!-- 404 Error Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8 text-center">
+                <div class="mb-5">
+                    <i class="fas fa-exclamation-triangle display-1 text-primary"></i>
+                    <h1 class="display-4">404</h1>
+                    <h2 class="mb-4">Page non trouvée</h2>
+                    <p class="mb-4">Désolé, la page que vous recherchez n'existe pas ou a été déplacée.</p>
+                    <a class="btn btn-primary py-2 px-4" href="{{ path('app_main') }}">
+                        <i class="fas fa-home me-2"></i> Retour à l'accueil
+                    </a>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-12">
+                        <h5 class="mb-3">Ou naviguez vers :</h5>
+                        <div class="d-flex flex-wrap justify-content-center gap-3">
+                            <a href="{{ path('app_services') }}" class="btn btn-outline-primary">Nos Services</a>
+                            <a href="{{ path('app_pricing') }}" class="btn btn-outline-primary">Nos Tarifs</a>
+                            <a href="{{ path('app_testimonial') }}" class="btn btn-outline-primary">Témoignages</a>
+                            <a href="{{ path('app_contact') }}" class="btn btn-outline-primary">Contact</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 404 Error End -->
+{% endblock %}

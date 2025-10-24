@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page non trouvée - {{ parent() }}{% endblock %}
+
+{% block body %}
+<!-- 404 Start -->
+<div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <i class="bi bi-exclamation-triangle display-1 text-primary"></i>
+                <h1 class="display-1">404</h1>
+                <h2 class="mb-4">Page non trouvée</h2>
+                <p class="mb-4">
+                    Oups ! La page que vous recherchez semble avoir été déplacée, supprimée ou n'a jamais existé.
+                    Ne vous inquiétez pas, nous allons vous aider à retrouver votre chemin.
+                </p>
+                <a class="btn btn-primary rounded-pill py-3 px-5" href="{{ path('app_main') }}">
+                    Retour à l'accueil
+                </a>
+                
+                <div class="mt-5">
+                    <p class="mb-2">Ou essayez ces pages utiles :</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{{ path('app_services') }}" class="btn btn-outline-primary btn-sm">Nos services</a>
+                        <a href="{{ path('app_blog') }}" class="btn btn-outline-primary btn-sm">Notre blog</a>
+                        <a href="{{ path('app_contact') }}" class="btn btn-outline-primary btn-sm">Contactez-nous</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 404 End -->
+
+<style>
+    .container-xxl {
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+    }
+    .btn-outline-primary {
+        transition: all 0.3s;
+    }
+    .btn-outline-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+    }
+</style>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // Animation pour le bouton de retour
+        document.addEventListener('DOMContentLoaded', function() {
+            const btn = document.querySelector('.btn-primary');
+            if (btn) {
+                btn.addEventListener('mouseover', function() {
+                    this.innerHTML = '🏠 Retour à l\'accueil';
+                });
+                
+                btn.addEventListener('mouseout', function() {
+                    this.innerHTML = 'Retour à l\'accueil';
+                });
+            }
+        });
+    </script>
+{% endblock %}

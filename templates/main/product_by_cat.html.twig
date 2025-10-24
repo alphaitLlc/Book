@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produits - {{ category }}{% endblock %}
+
+{% block body %}
+<div class="bg-gradient-to-b from-gray-50 to-white min-h-screen py-12  mt-8 mb-12">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header with breadcrumb -->
+        <div class="mb-8">
+            <nav class="flex mb-4" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-1 md:space-x-2">
+                    <li class="inline-flex items-center">
+                        <a href="{{ path('app_main') }}" class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-blue-600">
+                            Accueil
+                        </a>
+                    </li>
+                    <li aria-current="page">
+                        <span class="ml-1 text-sm font-medium text-gray-700 md:ml-2">{{ category }}</span>
+                    </li>
+                </ol>
+            </nav>
+            
+            <h1 class="text-4xl font-bold text-gray-900 mb-2 relative inline-block">
+                {{ category }}
+                <span class="absolute bottom-0 left-0 w-full h-1 bg-blue-500 transform -translate-y-1"></span>
+            </h1>
+            <p class="text-gray-600">Découvrez notre sélection de produits</p>
+        </div>
+
+        {% if products is empty %}
+            <div class="text-center py-12">
+                <div class="mx-auto w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-medium text-gray-900 mb-2">Aucun produit disponible</h3>
+                <p class="text-gray-500 max-w-md mx-auto">Nous n'avons trouvé aucun produit dans cette catégorie pour le moment.</p>
+                <a href="{{ path('app_main') }}" class="mt-4 inline-block px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                    Retour à l'accueil
+                </a>
+            </div>
+        {% else %}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                {% for product in products %}
+                    <div class="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                        <!-- Product Image -->
+                        <div class="relative overflow-hidden h-60">
+                            {% if product.image %}
+                                <img src="{{ product.image }}" alt="{{ product.title }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            {% else %}
+                                <div class="w-full h-full bg-gray-100 flex items-center justify-center text-gray-400">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                            {% endif %}
+                            <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-purple-500 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                        </div>
+
+                        <!-- Product Info -->
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition">{{ product.title }}</h3>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Nouveau</span>
+                            </div>
+                            
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+                                {{ product.description|length > 100 ? product.description[:100] ~ '...' : product.description }}
+                            </p>
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="text-xl font-bold text-gray-900">{{ product.price }} €</span>
+                                <a href="{{ path('show_product', {'id': product.id}) }}" class="text-gray bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 transition">
+                                    Voir le produit
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

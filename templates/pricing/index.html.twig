@@ -1,0 +1,201 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos Tarifs - {{ parent() }}{% endblock %}
+
+{% block body %}
+    <!-- Début Section Tarifs -->
+    <div class="container-fluid py-5">
+        <div class="container py-5">
+            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 900px;">
+                <h4 class="text-primary">Nos Offres</h4>
+                <h1 class="display-5 mb-4">Choisissez la formule qui vous convient</h1>
+                <p class="mb-0">
+                    Découvrez nos différentes formules d'abonnement conçues pour répondre à tous vos besoins d'apprentissage.
+                    Que vous soyez débutant ou expert, nous avons la solution adaptée à votre niveau et à vos objectifs.
+                </p>
+            </div>
+            <div class="row g-5 justify-content-center">
+                <!-- Forfait Découverte -->
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="price-item bg-light rounded text-center h-100 d-flex flex-column">
+                        <div class="text-center text-dark border-bottom d-flex flex-column justify-content-center p-4" style="min-height: 160px;">
+                            <p class="fs-2 fw-bold text-uppercase mb-0">Découverte</p>
+                            <div class="d-flex justify-content-center align-items-baseline mt-2">
+                                <strong class="h4 mb-0">Gratuit</strong>
+                            </div>                        
+                        </div>
+                        <div class="text-start p-4 flex-grow-1 d-flex flex-column">
+                            <div class="mb-4">
+                                <p><i class="fas fa-check text-success me-2"></i> Accès limité à la bibliothèque</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Support client de base</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Cours d'essai</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Exercices pratiques</p>
+                                <p><i class="fas fa-times text-muted me-2"></i> Cours avancés</p>
+                                <p><i class="fas fa-times text-muted me-2"></i> Certificat de réussite</p>
+                                <p><i class="fas fa-times text-muted me-2"></i> Accès aux corrigés</p>
+                                <p class="mb-4"><i class="fas fa-times text-muted me-2"></i> Support prioritaire</p>
+                            </div>
+                            <div class="mt-auto">
+                                <button class="btn btn-outline-primary rounded-pill w-100 py-2" type="button">Commencer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Forfait Standard -->
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="price-item bg-light rounded text-center h-100 d-flex flex-column position-relative">
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-primary rounded-pill">Le plus populaire</span>
+                        </div>
+                        <div class="text-center text-primary border-bottom d-flex flex-column justify-content-center p-4" style="min-height: 160px;">
+                            <p class="fs-2 fw-bold text-uppercase mb-0">Standard</p>
+                            <div class="d-flex justify-content-center align-items-baseline mt-2">
+                                <span class="h5 mb-0">À partir de</span>
+                                <span class="display-5 mx-1">19</span>
+                                <span class="h5 mb-0">€/mois</span>
+                            </div>                       
+                        </div>
+                        <div class="text-start p-4 flex-grow-1 d-flex flex-column">
+                            <div class="mb-4">
+                                <p><i class="fas fa-check text-success me-2"></i> Accès complet à la bibliothèque</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Support client prioritaire</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Tous les cours disponibles</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Exercices et corrigés</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Certificat de réussite</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Accès mobile illimité</p>
+                                <p><i class="fas fa-times text-muted me-2"></i> Cours particuliers</p>
+                                <p class="mb-4"><i class="fas fa-times text-muted me-2"></i> Accès aux événements</p>
+                            </div>
+                            <div class="mt-auto">
+                                <button class="btn btn-primary rounded-pill w-100 py-2" type="button">Souscrire</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Forfait Premium -->
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="price-item bg-light rounded text-center h-100 d-flex flex-column">
+                        <div class="text-center text-secondary border-bottom d-flex flex-column justify-content-center p-4" style="min-height: 160px;">
+                            <p class="fs-2 fw-bold text-uppercase mb-0">Premium</p>
+                            <div class="d-flex justify-content-center align-items-baseline mt-2">
+                                <span class="h5 mb-0">À partir de</span>
+                                <span class="display-5 mx-1">39</span>
+                                <span class="h5 mb-0">€/mois</span>
+                            </div>                      
+                        </div>
+                        <div class="text-start p-4 flex-grow-1 d-flex flex-column">
+                            <div class="mb-4">
+                                <p><i class="fas fa-check text-success me-2"></i> Tous les avantages Standard</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Cours particuliers inclus</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Accès aux événements VIP</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Support premium 24/7</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Évaluation personnalisée</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Programme de mentorat</p>
+                                <p><i class="fas fa-check text-success me-2"></i> Ateliers en direct</p>
+                                <p class="mb-4"><i class="fas fa-check text-success me-2"></i> Accès anticipé aux nouvelles fonctionnalités</p>
+                            </div>
+                            <div class="mt-auto">
+                                <button class="btn btn-outline-secondary rounded-pill w-100 py-2" type="button">Devenir Premium</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Garantie -->
+            <div class="row mt-5">
+                <div class="col-12 text-center">
+                    <div class="p-4 bg-light rounded-3">
+                        <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                        <h3 class="h4 mb-3">Satisfait ou remboursé</h3>
+                        <p class="mb-0">
+                            Nous sommes convaincus de la qualité de nos formations. Essayez nos services sans risque avec notre garantie 
+                            satisfait ou remboursé de 30 jours. Aucune question posée.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Fin Section Tarifs -->
+    
+    <!-- Section FAQ -->
+    <div class="container-fluid bg-light py-5">
+        <div class="container py-5">
+            <div class="text-center mx-auto mb-5" style="max-width: 900px;">
+                <h4 class="text-primary">Questions Fréquentes</h4>
+                <h2 class="mb-4">Informations complémentaires</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <!-- Question 1 -->
+                        <div class="accordion-item mb-3 border-0 rounded-3 overflow-hidden">
+                            <h3 class="accordion-header" id="headingOne">
+                                <button class="accordion-button bg-white text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Puis-je changer de formule à tout moment ?
+                                </button>
+                            </h3>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body bg-white">
+                                    Oui, vous pouvez passer d'une formule à une autre à tout moment depuis votre espace personnel. 
+                                    Le changement prendra effet immédiatement pour les nouveaux abonnements ou à la fin de votre période de facturation en cours.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 2 -->
+                        <div class="accordion-item mb-3 border-0 rounded-3 overflow-hidden">
+                            <h3 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed bg-white text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Y a-t-il un engagement de durée ?
+                                </button>
+                            </h3>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body bg-white">
+                                    Non, tous nos abonnements sont sans engagement. Vous pouvez résilier à tout moment depuis votre espace personnel. 
+                                    Aucun frais supplémentaire ne vous sera facturé après la résiliation.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 3 -->
+                        <div class="accordion-item mb-3 border-0 rounded-3 overflow-hidden">
+                            <h3 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed bg-white text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Quels moyens de paiement acceptez-vous ?
+                                </button>
+                            </h3>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body bg-white">
+                                    Nous acceptons les cartes bancaires (Visa, Mastercard, American Express), PayPal, et les virements bancaires. 
+                                    Tous les paiements sont sécurisés et cryptés pour garantir la protection de vos données.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Fin Section FAQ -->
+    
+    <!-- Section CTA -->
+    <div class="container-fluid bg-primary text-white py-5">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="display-5 mb-4">Prêt à commencer votre apprentissage ?</h2>
+                    <p class="fs-5 mb-4">Rejoignez des milliers d'apprenants satisfaits et développez vos compétences dès aujourd'hui.</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{{ path('app_register') }}" class="btn btn-light btn-lg rounded-pill px-4">S'inscrire maintenant</a>
+                        <a href="{{ path('app_contact') }}" class="btn btn-outline-light btn-lg rounded-pill px-4">Nous contacter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Fin Section CTA -->
+{% endblock %}

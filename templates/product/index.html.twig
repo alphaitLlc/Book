@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des produits{% endblock %}
+
+{% block body %}
+<!-- Section Produits -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h6 class="section-title bg-white text-center text-primary px-3">Produits</h6>
+            <h1 class="display-6 mb-4">Découvrez nos articles</h1>
+        </div>
+
+        {% if products is not empty %}
+            <div class="row g-4">
+                {% for product in products %}
+                    <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="{{ loop.index0 * 0.2 }}s">
+                        <a class="cat-item d-block bg-light text-center rounded p-3" href="{{ path('show_product', { id: product.id }) }}">
+                            <div class="rounded p-4">
+                                <div class="mb-3">
+                                    {% if product.image %}
+                                        <img src="{{ asset('uploads/products/' ~ product.image) }}" 
+                                             alt="{{ product.title }}" 
+                                             class="img-fluid rounded" style="max-height: 150px; object-fit: cover;">
+                                    {% else %}
+                                        <div class="d-flex align-items-center justify-content-center bg-secondary rounded" style="height:150px;">
+                                            <span class="text-white-50">Pas d'image</span>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <h6 class="mb-1">{{ product.title }}</h6>
+                                <span class="text-muted d-block mb-2">{{ product.category.name ?? 'Sans catégorie' }}</span>
+                                <strong class="text-primary">{{ product.price|number_format(2, ',', ' ') }} €</strong>
+                            
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center text-muted mt-5">Aucun produit trouvé.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{# templates/product/edit.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Product - {{ product.title }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="mb-4">Edit Product</h1>
+            
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+                    
+                        <div class="row g-3">
+                            {# Main Product Info #}
+                            <div class="col-md-8">
+                                {{ form_row(form.title, {
+                                    'attr': {
+                                        'class': 'form-control-lg'
+                                    }
+                                }) }}
+                                
+                                {{ form_row(form.subtitle) }}
+                                
+                                {{ form_row(form.description, {
+                                    'attr': {
+                                        'rows': 4
+                                    }
+                                }) }}
+                            </div>
+                            
+                            {# Sidebar #}
+                            <div class="col-md-4">
+                                <div class="bg-light p-3 rounded mb-4">
+                                    {{ form_row(form.price) }}
+                                    
+                                    {{ form_row(form.category) }}
+                                    
+                                    {{ form_row(form.user) }}
+                                    
+                                    {{ form_row(form.slug) }}
+                                </div>
+                            </div>
+                            
+                            {# Media Section #}
+                            <div class="col-12">
+                                <h5 class="mb-3">Media</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        {{ form_row(form.image) }}
+                                        {% if product.image %}
+                                            <div class="mt-2">
+                                                <img src="{{ product.image }}" alt="Current product image" class="img-thumbnail" style="max-height: 150px;">
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-md-6">
+                                        {{ form_row(form.video) }}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            {# Links #}
+                            <div class="col-12">
+                                {{ form_row(form.link) }}
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 d-flex justify-content-between">
+                            <a href="{{ path('product_index') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i> Back to list
+                            </a>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i> Save Changes
+                            </button>
+                        </div>
+                    
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+// Slug auto-generation from title
+document.getElementById('{{ form.title.vars.id }}').addEventListener('input', function(e) {
+    const slugField = document.getElementById('{{ form.slug.vars.id }}');
+    if (!slugField.value) {
+        slugField.value = e.target.value
+            .toLowerCase()
+            .replace(/[^\w\s-]/g, '')
+            .replace(/[\s_-]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+    }
+});
+
+// Price formatting
+document.getElementById('{{ form.price.vars.id }}').addEventListener('blur', function(e) {
+    const value = parseFloat(e.target.value);
+    if (!isNaN(value)) {
+        e.target.value = value.toFixed(2);
+    }
+});
+</script>
+{% endblock %}

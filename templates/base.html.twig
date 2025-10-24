@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Bled-books{% endblock %}</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bled-books - Votre plateforme de livres en ligne">
+    <meta name="keywords" content="livres, lecture, ebooks, bibliothèque">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Icon Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- CSS Libraries -->
+    <link href="{{ asset('lib/animate/animate.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('lib/owlcarousel/assets/owl.carousel.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('lib/lightbox/css/lightbox.min.css') }}" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+
+    {# Run `composer require symfony/webpack-encore-bundle` to start using Symfony UX #}
+    {% block stylesheets %}
+        {{ encore_entry_link_tags('app') }}
+    {% endblock %}
+
+    {% block javascripts %}
+        {{ encore_entry_script_tags('app') }}
+    {% endblock %}
+</head>
+<body>
+    {% include 'partials/navbar.html.twig' %}
+    
+    <main class="container-fluid px-0">
+        {% block body %}{% endblock %}
+    </main>
+    
+    {% include 'partials/footer.html.twig' %}
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    
+    <!-- Template JS -->
+    <script src="{{ asset('lib/wow/wow.min.js') }}"></script>
+    <script src="{{ asset('lib/easing/easing.min.js') }}"></script>
+    <script src="{{ asset('lib/waypoints/waypoints.min.js') }}"></script>
+    <script src="{{ asset('lib/counterup/counterup.min.js') }}"></script>
+    <script src="{{ asset('lib/owlcarousel/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('lib/lightbox/js/lightbox.min.js') }}"></script>
+    
+    <!-- Main JS -->
+    <script src="{{ asset('js/main.js') }}"></script>
+
+    <!-- Dynamic Tag Management Script -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const collectionHolder = document.querySelector('.tag-collection');
+        if (!collectionHolder) return;
+
+        // Bouton "Ajouter un tag"
+        const addButton = document.createElement('button');
+        addButton.type = 'button';
+        addButton.className = 'btn btn-sm btn-primary mb-2';
+        addButton.textContent = 'Ajouter un tag';
+        addButton.innerHTML = '<i class="fas fa-plus me-1"></i> Ajouter un tag';
+
+        collectionHolder.appendChild(addButton);
+
+        // Compteur pour les nouveaux champs
+        let index = collectionHolder.querySelectorAll('input').length;
+
+        // Prototype HTML du champ
+        const prototype = collectionHolder.dataset.prototype;
+
+        // Fonction pour ajouter un nouveau champ tag
+        function addTagField() {
+            const newForm = prototype.replace(/__name__/g, index);
+            const newFormElement = document.createElement('div');
+            newFormElement.className = 'input-group mb-2';
+            newFormElement.innerHTML = `
+                ${newForm}
+                <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+
+            collectionHolder.insertBefore(newFormElement, addButton);
+            index++;
+        }
+
+        // Gérer l'ajout au clic sur le bouton
+        addButton.addEventListener('click', addTagField);
+
+        // Ajouter un bouton supprimer à chaque champ existant
+        collectionHolder.querySelectorAll('.form-group').forEach(div => {
+            if (div.querySelector('input')) {
+                const removeButton = document.createElement('button');
+                removeButton.type = 'button';
+                removeButton.className = 'btn btn-sm btn-danger ms-2';
+                removeButton.innerHTML = '<i class="fas fa-trash"></i>';
+                removeButton.addEventListener('click', () => {
+                    div.remove();
+                });
+                div.appendChild(removeButton);
+            }
+        });
+    });
+    </script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

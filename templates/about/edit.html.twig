@@ -1,0 +1,91 @@
+{# templates/about/edit.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Édition - À propos{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .form-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        .form-image-preview {
+            max-height: 200px;
+            width: auto;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="form-container">
+        <h1 class="h3 mb-4 text-center">
+            <i class="fas fa-edit me-2"></i>
+            {% if about.id %}Modifier{% else %}Créer{% endif %} la page "À propos"
+        </h1>
+
+        {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+        
+            <div class="mb-4">
+                {{ form_label(form.title, 'Titre', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.title, {'attr': {'class': 'form-control'}}) }}
+                <div class="invalid-feedback">
+                    {{ form_errors(form.title) }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                {{ form_label(form.slug, 'Slug (URL)', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.slug, {'attr': {'class': 'form-control', 'placeholder': 'Laisser vide pour générer automatiquement'}}) }}
+                <small class="form-text text-muted">Doit contenir uniquement des lettres minuscules, chiffres et tirets</small>
+                <div class="invalid-feedback">
+                    {{ form_errors(form.slug) }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                {{ form_label(form.description, 'Description', {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 8}}) }}
+                <div class="invalid-feedback">
+                    {{ form_errors(form.description) }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                {{ form_label(form.image, 'Image', {'label_attr': {'class': 'form-label'}}) }}
+                
+                {% if about.image %}
+                    <div class="mb-3">
+                        <img src="{{ asset('uploads/about/' ~ about.image) }}" 
+                             class="form-image-preview"
+                             alt="Image actuelle">
+                        <p class="text-muted small">Image actuelle</p>
+                    </div>
+                {% endif %}
+                
+                {{ form_widget(form.image, {'attr': {'class': 'form-control'}}) }}
+                <small class="form-text text-muted">Formats acceptés: JPG, PNG, WEBP (max 2MB)</small>
+                <div class="invalid-feedback">
+                    {{ form_errors(form.image) }}
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-5">
+                <a href="{{ path('app_about') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i> Annuler
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-2"></i> Enregistrer
+                </button>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

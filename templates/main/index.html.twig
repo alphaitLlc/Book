@@ -1,0 +1,349 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - {{ parent() }}{% endblock %}
+
+{% block head %}
+    {{ parent() }}
+    <meta name="description" content="Plateforme d'apprentissage en ligne pour développer vos compétences avec des cours certifiants et un accompagnement personnalisé.">
+    <meta property="og:title" content="Apprenez en ligne avec nos experts">
+    <meta property="og:description" content="Rejoignez notre communauté et boostez votre carrière grâce à nos formations en ligne.">
+    <meta property="og:image" content="{{ absolute_url(asset('img/og-image.jpg')) }}">
+    <meta property="og:url" content="{{ app.request.getUri() }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        .hero-header {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        }
+        .text-stroke {
+            -webkit-text-stroke: 1px #fff;
+            text-stroke: 1px #fff;
+        }
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+        .badge-custom {
+            background-color: #fbbf24;
+            color: #1f2937;
+            font-weight: bold;
+        }
+        .counter {
+            font-weight: bold;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <!-- Bannière Hero -->
+    <div class="container-fluid hero-header py-5 mb-5">
+        <div class="container py-5">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 text-center text-lg-start">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray mb-3 animate__animated animate__fadeInDown">
+                        <span class="block mb-2">🚀 Votre business en ligne</span>
+                        <span class="bg-gradient-to-r from-red-600 to-red-500 text-transparent bg-clip-text">
+                            C'est maintenant ou jamais
+                        </span>
+                    </h1>
+
+                    <!-- Statistique choc -->
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg p-3 mb-4 animate__animated animate__fadeIn animate__delay-1s">
+                        <p class="text-gray mb-0 fw-bold">
+                            <span class="fs-1 d-block text-gray">87%</span>
+                            des indépendants regrettent de ne pas avoir commencé plus tôt
+                        </p>
+                    </div>
+
+                    <!-- Liste à puces -->
+                    <ul class="text-gray mb-4 list-unstyled animate__animated animate__fadeIn animate__delay-1s">
+                        <li class="mb-2"><span class="badge badge-custom me-2">✔</span> Formation 100% opérationnelle</li>
+                        <li class="mb-2"><span class="badge badge-custom me-2">✔</span> Accès immédiat et à vie</li>
+                        <li class="mb-2"><span class="badge badge-custom me-2">✔</span> Communauté de 12,856 entrepreneurs</li>
+                    </ul>
+
+                    <!-- Boutons CTA -->
+                    <div class="d-flex flex-wrap gap-3 pt-2 animate__animated animate__fadeInUp animate__delay-1s">
+                        <a href="{{ path('app_register') }}" class="btn btn-primary rounded-pill py-3 px-5 fw-bold shadow-lg hover-scale" aria-label="Commencez aujourd'hui avec 50% de réduction">
+                            Je commence aujourd'hui - 50% OFF ▶
+                        </a>
+                        <a href="{{ path('app_about') }}" class="btn btn-outline-light rounded-pill py-3 px-4 hover-scale" aria-label="Voir le programme détaillé">
+                            Voir le programme 📚
+                        </a>
+                    </div>
+
+                    <!-- Garantie -->
+                    <p class="text-white-50 small mt-3 animate__animated animate__fadeIn animate__delay-2s">
+                        Satisfait ou remboursé pendant 30 jours
+                    </p>
+                </div>
+
+                <!-- Image hero -->
+                <div class="col-lg-6 text-center text-lg-end overflow-hidden">
+                    <img class="img-fluid animate__animated animate__fadeInRight"
+                         src="{{ asset('img/man.png') }}"
+                         alt="Entrepreneur heureux avec son ordinateur"
+                         loading="lazy"
+                         style="max-height: 500px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.25))">
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Fin Bannière Hero -->
+
+    <!-- Section Catégories -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h6 class="section-title bg-white text-center text-primary px-3">Catégories</h6>
+                <h1 class="display-6 mb-4">Explorez nos domaines d'expertise</h1>
+            </div>
+
+            <div class="row g-4">
+                {% for category in categories %}
+                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 wow fadeInUp" data-wow-delay="{{ 0.1 + (loop.index0 * 0.2) }}s">
+                    <a class="cat-item d-block bg-light text-center rounded p-3 h-100" href="{{ path('app_product_by_category', {'slug': category.slug}) }}" aria-label="Voir les cours de la catégorie {{ category.name }}">
+                        <div class="rounded p-4">
+                            <div class="icon mb-3">
+                                {% set icons = ['code', 'palette', 'bullhorn', 'camera', 'chart-line', 'mobile-alt', 'server', 'edit'] %}
+                                <i class="fas fa-{{ icons[loop.index0 % icons|length] }} fa-3x text-primary"></i>
+                            </div>
+                            <h3 class="h6 mb-2">{{ category.name }}</h3>
+                            <span class="text-muted small">{{ random(5, 20) }} Cours</span>
+                        </div>
+                    </a>
+                </div>
+                {% else %}
+                <div class="text-center py-5 wow fadeInUp">
+                    <p class="text-muted">Aucune catégorie disponible pour le moment</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <!-- Fin Section Catégories -->
+
+    <!-- Section À propos -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">À propos de nous</h6>
+                    <h1 class="mb-4">Bienvenue sur notre plateforme d'apprentissage en ligne</h1>
+                    <p class="mb-4">
+                        Notre mission est de rendre l'éducation de qualité accessible à tous. Avec des cours conçus par des experts,
+                        nous offrons une expérience d'apprentissage enrichissante et flexible.
+                    </p>
+                    <div class="row gy-2 gx-4 mb-4">
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Instructeurs qualifiés</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Accès à vie aux cours</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Certificats de réussite</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Support 24/7</p>
+                        </div>
+                    </div>
+                    <a class="btn btn-primary py-3 px-5 mt-2" href="{{ path('app_about') }}" aria-label="En savoir plus sur notre plateforme">En savoir plus</a>
+                </div>
+                <div class="col-lg-6 pt-4" style="min-height: 500px;">
+                    <div class="position-relative h-100 wow fadeInUp" data-wow-delay="0.5s">
+                        <img class="position-absolute w-100 h-100 rounded" src="{{ asset('img/about.jpg') }}" alt="À propos de notre équipe" loading="lazy" style="object-fit: cover;">
+                        <div class="position-absolute top-0 end-0 mt-n4 me-4">
+                            <img src="{{ asset('img/counter-shape.png') }}" class="img-fluid" alt="Forme décorative" loading="lazy" style="width: 100px; height: 100px;">
+                            <h1 class="display-1 text-white mb-0"><span class="counter" data-count="5">0</span><span>+</span></h1>
+                            <h6 class="text-white">Années d'expérience</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Fin Section À propos -->
+
+    {# <!-- Section Cours Populaires -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h6 class="section-title bg-white text-center text-primary px-3">Cours</h6>
+                <h1 class="display-6 mb-4">Nos cours les plus populaires</h1>
+            </div>
+            <div class="row g-4 justify-content-center">
+                {% for course in popularCourses|slice(0, 3) %}
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="{{ 0.1 + (loop.index0 * 0.2) }}s">
+                    <div class="course-item bg-light h-100">
+                        <div class="position-relative overflow-hidden">
+                            <img class="img-fluid" src="{{ asset('img/' ~ course.image) }}" alt="{{ course.title }}" loading="lazy">
+                            <div class="w-100 d-flex justify-content-center position-absolute bottom-0 start-0 mb-4">
+                                <a href="{{ path('app_course_show', {'id': course.id}) }}" class="flex-shrink-0 btn btn-sm btn-primary px-3 border-end" style="border-radius: 30px 0 0 30px;" aria-label="Lire plus sur {{ course.title }}">
+                                    Lire plus
+                                </a>
+                                <a href="{{ path('app_course_register', {'id': course.id}) }}" class="flex-shrink-0 btn btn-sm btn-primary px-3" style="border-radius: 0 30px 30px 0;" aria-label="S'inscrire à {{ course.title }}">
+                                    S'inscrire
+                                </a>
+                            </div>
+                        </div>
+                        <div class="text-center p-4 pb-0">
+                            <h3 class="mb-0">{{ course.price }}€</h3>
+                            <div class="mb-3">
+                                {% for i in 1..5 %}
+                                    <small class="fa fa-star {% if i <= course.rating %}text-primary{% else %}text-muted{% endif %}"></small>
+                                {% endfor %}
+                                <small>({{ course.reviewsCount }})</small>
+                            </div>
+                            <h5 class="mb-4">{{ course.title }}</h5>
+                        </div>
+                        <div class="d-flex border-top">
+                            <small class="flex-fill text-center border-end py-2"><i class="fa fa-user-tie text-primary me-2"></i>{{ course.teacher }}</small>
+                            <small class="flex-fill text-center border-end py-2"><i class="fa fa-clock text-primary me-2"></i>{{ course.duration }}h</small>
+                            <small class="flex-fill text-center py-2"><i class="fa fa-user text-primary me-2"></i>{{ course.students }} Étudiants</small>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-12 text-center py-5">
+                    <p class="text-muted">Aucun cours populaire disponible pour le moment.</p>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="text-center mt-5 wow fadeInUp" data-wow-delay="0.1s">
+                <a class="btn btn-primary py-3 px-5" href="{{ path('app_services') }}" aria-label="Voir tous les cours">Voir tous les cours</a>
+            </div>
+        </div>
+    </div>
+    <!-- Fin Section Cours Populaires --> #}
+
+    <!-- Section Pourquoi Nous Choisir -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <img class="img-fluid position-absolute w-100 h-100" src="{{ asset('img/feature.jpg') }}" alt="Pourquoi nous choisir" loading="lazy" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title bg-white text-start text-primary pe-3">Pourquoi nous choisir</h6>
+                    <h1 class="mb-4">Les avantages d'apprendre avec nous</h1>
+                    <p class="mb-4">
+                        Nous nous engageons à fournir la meilleure expérience d'apprentissage en ligne avec des cours de haute qualité
+                        et un accompagnement personnalisé pour chaque étudiant.
+                    </p>
+                    <div class="row gy-2 gx-4 mb-4">
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Instructeurs experts</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Support 24/7</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Accès à vie</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Certificats reconnus</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Cours pratiques</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Projets réels</p>
+                        </div>
+                    </div>
+                    <a class="btn btn-primary py-3 px-5 mt-2" href="{{ path('app_about') }}" aria-label="En savoir plus sur nos avantages">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Fin Section Pourquoi Nous Choisir -->
+
+    <!-- Section Témoignages -->
+    {# <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+                <h6 class="section-title bg-white text-center text-primary px-3">Témoignages</h6>
+                <h1 class="display-6 mb-4">Ce que disent nos étudiants</h1>
+            </div>
+            <div class="owl-carousel testimonial-carousel position-relative">
+                {% for testimonial in testimonials %}
+                <div class="testimonial-item text-center">
+                    <img class="border rounded-circle p-2 mx-auto mb-3" src="{{ asset('img/' ~ testimonial.image) }}" alt="Photo de {{ testimonial.name }}" loading="lazy" style="width: 80px; height: 80px;">
+                    <div class="testimonial-text rounded text-center p-4">
+                        <p>{{ testimonial.content }}</p>
+                        <h5 class="mb-1">{{ testimonial.name }}</h5>
+                        <p class="mb-0">{{ testimonial.role }}</p>
+                    </div>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <p class="text-muted">Aucun témoignage disponible pour le moment.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div> #}
+    <!-- Fin Section Témoignages -->
+
+    <!-- Section CTA -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="bg-primary rounded p-4">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h1 class="text-white mb-3">Prêt à commencer votre apprentissage ?</h1>
+                        <p class="text-white mb-0">Rejoignez notre communauté d'apprenants dès aujourd'hui et développez vos compétences.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                        <a class="btn btn-light rounded-pill py-3 px-5" href="{{ path('app_register') }}" aria-label="S'inscrire maintenant">S'inscrire maintenant</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Fin Section CTA -->
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <!-- Compteur animé -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const increment = target / 100;
+                let current = 0;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        clearInterval(timer);
+                        counter.textContent = target;
+                    } else {
+                        counter.textContent = Math.ceil(current);
+                    }
+                }, 20);
+            });
+        });
+    </script>
+    <!-- Initialisation du carousel de témoignages -->
+    <script>
+        $(document).ready(function(){
+            $(".testimonial-carousel").owlCarousel({
+                loop: true,
+                margin: 30,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                responsive: {
+                    0: { items: 1 },
+                    768: { items: 2 },
+                    1000: { items: 3 }
+                }
+            });
+        });
+    </script>
+{% endblock %}

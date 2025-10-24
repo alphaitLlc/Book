@@ -1,0 +1,41 @@
+# Configuration des données partagées du site
+
+# Liens du pied de page
+footer_links:
+  company:
+    title: 'Company'
+    links:
+      - { url: 'app_about', text: 'About Us' }
+      - { url: 'app_services', text: 'Our Services' }
+      - { url: 'app_features', text: 'Our Features' }
+      - { url: 'app_blog', text: 'Latest Blog' }
+  
+  quick_links:
+    title: 'Quick Links'
+    links:
+      - { url: 'app_about', text: 'About Us' }
+      - { url: 'app_contact', text: 'Contact Us' }
+      - { url: 'app_blog', text: 'Our Blog' }
+      - { url: 'app_pricing', text: 'Pricing Plan' }
+  
+  services:
+    title: 'Our Services'
+    links:
+      - { url: 'app_services', text: 'Email Marketing' }
+      - { url: 'app_services', text: 'Campaign Analysis' }
+      - { url: 'app_services', text: 'Digital Marketing' }
+      - { url: 'app_services', text: 'SEO Optimization' }
+
+# Informations de contact
+contact_info:
+  - { icon: 'map-marker-alt', text: '123 Street, New York, USA' }
+  - { icon: 'envelope', text: 'info@example.com', url: 'mailto:info@example.com' }
+  - { icon: 'phone', text: '+012 345 67890', url: 'tel:+01234567890' }
+  - { icon: 'print', text: '+012 345 67890', url: 'tel:+01234567890' }
+
+# Liens de médias sociaux
+social_links:
+  - { icon: 'facebook-f', url: 'https://facebook.com' }
+  - { icon: 'twitter', url: 'https://twitter.com' }
+  - { icon: 'instagram', url: 'https://instagram.com' }
+  - { icon: 'linkedin-in', url: 'https://linkedin.com' }
